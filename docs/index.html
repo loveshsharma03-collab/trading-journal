@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Trading Journal · MT5</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./journal.mjs"></script>
+</head>
+<body>
+<header>
+  <div><span class="brand">TRADING JOURNAL</span><h1>MT5 desk</h1></div>
+  <div class="actions">
+    <button id="sync" hidden>Refresh MT5</button>
+    <label class="button" for="import">Import snapshot</label>
+    <input id="import" class="visually-hidden" type="file" accept=".json,application/json">
+    <button id="export" disabled>Download snapshot</button>
+  </div>
+</header>
+<main>
+  <p id="status" role="status"></p>
+  <section class="summary" aria-label="Account summary">
+    <article><span>Broker balance</span><strong id="balance">—</strong></article>
+    <article><span>Broker equity</span><strong id="equity">—</strong></article>
+    <article><span>Net trading P&amp;L · recorded history</span><strong id="net">—</strong></article>
+    <article><span>Balance operations · net</span><strong id="flows">—</strong></article>
+  </section>
+  <section class="panel">
+    <div class="heading"><h2>Trading performance</h2>
+      <label>Group by <select id="period"><option value="week">Week</option><option value="month">Month</option></select></label>
+    </div>
+    <div id="chart"></div>
+  </section>
+  <section class="panel">
+    <div class="heading"><h2>Account history</h2>
+      <div class="actions">
+        <input id="symbol" type="search" placeholder="Filter by symbol" aria-label="Filter by symbol">
+        <select id="kind" aria-label="Filter by type"><option value="">All records</option><option value="exit">Closing deals</option><option value="entry">Opening deals</option><option>balance operation</option><option>trading charge</option><option>adjustment</option></select>
+      </div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Time</th><th>Symbol</th><th>Record</th><th>Lots</th><th>Price</th><th>Net amount</th><th>Journal</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="heading pagination"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+  </section>
+</main>
+<dialog id="review">
+  <form>
+    <div class="heading"><h2>Deal review</h2><button type="button" id="cancel">Close</button></div>
+    <p id="deal-info"></p>
+    <div id="selections"></div>
+    <label>Notes <textarea name="notes" rows="4"></textarea></label>
+    <button type="submit">Save review</button>
+  </form>
+</dialog>
+</body>
+</html>
